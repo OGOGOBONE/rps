@@ -8,62 +8,80 @@ function getComputerChoice() {
         return "scissors";
     } else {
         return "nuke";
-    }
-}
-
-function getHumanChoice() {
-    let humanChoice = window.prompt("Chose 'rock', 'paper', or 'scissors':");
-    return humanChoice;
-}
+    };
+};
 
 let humanScore = 0;
 let computerScore = 0;
 
 function youWin() {
     humanScore++;
-    return "You Win!";
-}
+    scoreDisplay.textContent = `Current score: You - ${humanScore} Computer - ${computerScore}`;
+    if (humanScore === 5) {
+        alert(`You Win! Final score: You - ${humanScore} Computer - ${computerScore}`);
+        location.reload();
+    };
+};
 
 function youLose() {
     computerScore++;
-    return "You Lose!";
-}
+    scoreDisplay.textContent = `Current score: You - ${humanScore} Computer - ${computerScore}`;
+    if (computerScore === 5) {
+        alert(`You Lose! Final score: You - ${humanScore} Computer - ${computerScore}`);
+        location.reload();
+    };
+};
 
-function playGame() {
-    function playRound(humanChoice, computerChoice) {
-        console.log(humanChoice);
-        console.log(computerChoice);
-        if (humanChoice === "rock" && computerChoice === "scissors") {
-            return youWin();
-        } else if (humanChoice === "paper" && computerChoice === "rock") {
-            return youWin();
-        } else if (humanChoice === "scissors" && computerChoice === "paper") {
-            return youWin();
-        } else if (humanChoice == computerChoice) {
-            return "Draw!";
-        } else {
-            return youLose();
-        }
-    }
-        return playRound(getHumanChoice().toLowerCase(), getComputerChoice());
-}
+function playRound(humanChoice, computerChoice) {
+    const li = document.createElement("li");
+    li.textContent = `You chose ${humanChoice}, the Computer chose ${computerChoice}`;
+    rndCntr.appendChild(li);
+    if (humanChoice === "rock" && computerChoice === "scissors") {
+        return youWin();
+    } else if (humanChoice === "paper" && computerChoice === "rock") {
+        return youWin();
+    } else if (humanChoice === "scissors" && computerChoice === "paper") {
+        return youWin();
+    } else if (humanChoice == computerChoice) {
+        return "Draw!";
+    } else {
+        return youLose();
+    };
+};
 
-console.log(playGame());
-console.log(humanScore);
-console.log(computerScore);
+const body = document.querySelector("body");
 
-console.log(playGame());
-console.log(humanScore);
-console.log(computerScore);
+let rockButton = document.createElement("button");
+rockButton.textContent = "Rock";
+rockButton.id = "Rock";
+body.appendChild(rockButton);
+rockButton = document.getElementById("Rock");
+rockButton.addEventListener("click", () => playRound("rock", getComputerChoice()));
 
-console.log(playGame());
-console.log(humanScore);
-console.log(computerScore);
+let paperButton = document.createElement("button");
+paperButton.textContent = "Paper";
+paperButton.id = "Paper";
+body.appendChild(paperButton);
+paperButton = document.getElementById("Paper");
+paperButton.addEventListener("click", () => playRound("paper", getComputerChoice()));
 
-console.log(playGame());
-console.log(humanScore);
-console.log(computerScore);
+let scissorsButton = document.createElement("button");
+scissorsButton.textContent = "Scissors";
+scissorsButton.id = "Scissors";
+body.appendChild(scissorsButton);
+scissorsButton = document.getElementById("Scissors");
+scissorsButton.addEventListener("click", () => playRound("scissors", getComputerChoice()));
 
-console.log(playGame());
-console.log(humanScore);
-console.log(computerScore);
+const scoreDisplay = document.createElement("div");
+scoreDisplay.textContent = `Current score: You - ${humanScore} Computer - ${computerScore}`;
+body.appendChild(scoreDisplay);
+
+const computerPicked = document.createElement("div");
+body.appendChild(computerPicked);
+
+let rndCntr = document.createElement("ul");
+rndCntr.style.listStyleType = "none";
+rndCntr.id = "rndCntr";
+body.appendChild(rndCntr);
+
+alert("Welcome to Rock, Paper, Scissors... First to 5 points wins!");
